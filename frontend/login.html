@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Vault · Login</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/login.js" defer></script>
+</head>
+
+<body class="auth-page">
+    <section class="card auth-card">
+        <h1>Password Manager</h1>
+        <p class="muted">
+            All encryption happens in your browser. Logging in requires the master password—store it safely.
+        </p>
+        <form id="login-form">
+            <label>
+                Username
+                <input type="text" name="username" autocomplete="username" required />
+            </label>
+            <label>
+                Master password
+                <input type="password" name="masterPassword" autocomplete="current-password" required />
+            </label>
+            <button type="submit">Log in</button>
+            <div id="login-toast" role="status" aria-live="polite"></div>
+        </form>
+        <p class="muted">
+            Need an account?
+            <a class="link" href="signup.html">Create one</a>
+        </p>
+    </section>
+</body>
+
+</html>
+

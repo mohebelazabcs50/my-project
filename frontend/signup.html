@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Vault · Sign Up</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/signup.js" defer></script>
+</head>
+
+<body class="auth-page">
+    <section class="card auth-card">
+        <h1>Create your account</h1>
+        <p class="muted">
+            The master password never leaves your browser. Keep it secret—there is no recovery.
+        </p>
+        <form id="signup-form">
+            <label>
+                Username
+                <input type="text" name="username" autocomplete="username" required />
+            </label>
+            <label>
+                Master password
+                <input type="password" name="masterPassword" autocomplete="new-password" minlength="8" required />
+            </label>
+            <label>
+                Confirm master password
+                <input type="password" name="confirmPassword" autocomplete="new-password" minlength="8" required />
+            </label>
+            <button type="submit">Create account</button>
+            <div id="signup-toast" role="status" aria-live="polite"></div>
+        </form>
+        <p class="muted">
+            Already have an account?
+            <a class="link" href="login.html">Log in</a>
+        </p>
+    </section>
+</body>
+
+</html>
+

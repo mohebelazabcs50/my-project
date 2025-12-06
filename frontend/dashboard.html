@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Vault · Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/dashboard.js" defer></script>
+</head>
+
+<body class="dashboard-page">
+    <main class="card dashboard">
+        <section class="toolbar">
+            <div>
+                <h1>Password Vault</h1>
+                <p class="muted">Passwords are stored encrypted. Only your browser can decrypt them.</p>
+            </div>
+            <button id="logout-btn" class="secondary">Log out</button>
+        </section>
+
+        <section>
+            <h2>Add credential</h2>
+            <form id="add-password-form">
+                <label>
+                    Website / app
+                    <input type="text" name="site" required />
+                </label>
+                <label>
+                    Account username
+                    <input type="text" name="accountUsername" required />
+                </label>
+                <label>
+                    Password
+                    <div style="display:flex; gap:8px;">
+                        <input type="text" name="accountPassword" required style="flex:1;" />
+                        <button type="button" id="generate-password" class="secondary" style="flex:0 0 150px;">Generate</button>
+                    </div>
+                </label>
+                <div>
+                    <label style="display:block; margin-bottom:6px;">Icon</label>
+                    <div class="icon-picker-btn">
+                        <button type="button" id="open-icon-picker" class="secondary" style="flex:0 0 160px;">Choose icon</button>
+                        <div id="selected-icon-pill" class="icon-pill">
+                            <span>🔒</span>
+                            <strong>Security</strong>
+                        </div>
+                    </div>
+                    <div class="icon-picker-btn" style="margin-top:12px;">
+                        <button type="button" id="fetch-icon-btn" class="secondary" style="flex:0 0 160px;">Use site icon</button>
+                        <div id="remote-icon-preview" class="custom-icon-preview" hidden></div>
+                    </div>
+                    <div class="icon-upload">
+                        <span class="muted">Or upload your own (PNG/JPG/WebP · max 100KB)</span>
+                        <input type="file" id="custom-icon-input" accept="image/png,image/jpeg,image/webp" />
+                        <div id="custom-icon-preview" class="custom-icon-preview" hidden></div>
+                    </div>
+                </div>
+                <button type="submit">Store encrypted password</button>
+                <div id="dashboard-toast" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+
+        <section>
+            <h2>Stored passwords</h2>
+            <div id="password-list" class="password-list"></div>
+        </section>
+    </main>
+
+    <div id="icon-modal" class="icon-modal" hidden>
+        <div class="icon-modal__content">
+            <div class="icon-modal__header">
+                <h3>Select an icon</h3>
+                <button type="button" id="close-icon-picker" class="secondary">Close</button>
+            </div>
+            <input type="search" id="icon-search" placeholder="Search apps or websites..." />
+            <div id="icon-library" class="icon-modal__grid"></div>
+        </div>
+    </div>
+</body>
+
+</html>
+
